@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dupimg"
+version = "0.1.0"
+description = "扫描文件夹中的重复图片，支持感知哈希检测压缩/改名后的重复"
+requires-python = ">=3.9"
+dependencies = [
+    "Pillow>=9.0",
+    "imagehash>=4.3",
+    "rich>=13.0",
+]
+
+[project.scripts]
+dupimg = "dupimg.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dupimg"]
